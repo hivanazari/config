@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
-from phonenumber_field.modelfields import PhoneNumberField
+# from phonenumber_field.modelfields import PhoneNumberField
 # Create your models here.
 class UserManger(BaseUserManager):
     def create_user(self,phone,password=None, **extra_fields):
@@ -34,7 +34,7 @@ class UserManger(BaseUserManager):
 
 class User(AbstractUser):
 
-    phone=PhoneNumberField(unique=True,null=True,blank=True)
+    phone=models.CharField(max_length=15,unique=True,null=True,blank=True)
     is_verified=models.BooleanField(default=False)
     USERNAME_FIELD='username' 
     REQUIRED_FIELDS=['email']
