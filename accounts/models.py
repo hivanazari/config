@@ -46,11 +46,12 @@ class User(AbstractUser):
 class OTP(models.Model):
     user=models.OneToOneField(User,on_delete=models.CASCADE,related_name='otp')
     code=models.CharField(max_length=6)
-    created_at=models.DateTimeField(auto_now_add=True)
+    created_at=models.DateTimeField(auto_now=True)
     is_used=models.BooleanField(default=False)
     def is_expired(self):
         from django.utils import timezone
-        expiration_time = self.created_at + timezone.timedelta(minutes=2)
+        expiration_time = self.created_at + timezone.timedelta(minutes=5)
+        
         return(not self.is_used) and timezone.now() > expiration_time
 
     @staticmethod
