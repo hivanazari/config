@@ -38,7 +38,7 @@ python -m venv .env
 ```
 ## مرحله دوم نصب وابستگی ها
 ``` bash
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 ## مرحله سوم - اجرای پروژه
 ``` bash
